@@ -1,0 +1,7 @@
+# The song is never committed: each user downloads it (see README)
+*.mp3
+*.wav
+# Run outputs
+*.mp4
+project/final/
+project/work/
