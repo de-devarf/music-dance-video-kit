@@ -33,6 +33,9 @@ You need: a YouTube account (for the song), Claude Code, Python, FFmpeg and Chro
 - `project/tools/` — a frame renderer that turns a web page (Canvas 2D, SVG with anime.js, or three.js) into video,
   and a Blender runner. Using them is optional.
 - `skills/` — two optional Claude Code skills, **not used unless you copy them in** (see "Skills" below).
+- `runs/` — the source code and reports of the seven "Music Effort Ladder" runs: Claude Code with Opus 5.5 on this
+  kit at Low, Low with a director's guide, Medium, High, xhigh, Max, and Max + Ultracode. Lyric words are masked and
+  the videos are on devarf.dev; see `runs/README.md`.
 - `CHECKSUMS.txt` — SHA-256 of every file.
 
 ## Skills (optional)
@@ -90,6 +93,8 @@ What I want: a full music video like a real official music video, with a lot of 
   downloads it.
 - **The lyric words and note pitches.** Lyrics are part of the song's copyright, and a dense list of pitches would
   amount to a transcription of it. The kit keeps only their timings and counts. An agent that wants words on screen has none to use, which is part of the test.
+- **The seven runs' videos.** Each is 56–521 MB, over GitHub's file limit. Watch them on devarf.dev (links in
+  `runs/README.md`).
 
 ## Libraries
 
@@ -97,5 +102,6 @@ three.js r186 and anime.js 4.5.0 are included under the MIT licence (`tools/web-
 
 ## Licence
 
-The kit's own scripts and documents: MIT (`LICENSE`). three.js and anime.js keep their own MIT licences. The song is
-not part of this kit; its rights stay with its owner, and you use it under the YouTube Audio Library licence.
+The kit's own scripts and documents, and the runs' code and reports: MIT (`LICENSE`). three.js and anime.js keep their
+own MIT licences, and the fonts in `runs/` their SIL Open Font License. The song is not part of this kit; its rights
+stay with its owner, and you use it under the YouTube Audio Library licence.

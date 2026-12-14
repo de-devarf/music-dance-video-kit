@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- "Mirror Mirror" music video. Rendered frame by frame by tools/web-engine/render_web.py:
+       python -X utf8 tools/web-engine/render_web.py mv --stills 12.8,25.6 --out work/stills
+     Query options (pass with --query "a=1&b=2"):
+       sub=N       subframes per frame (motion blur / depth of field / anti-aliasing samples). Default 12; use 1-4 for quick looks.
+       only=ID     load only these scenes (comma separated), e.g. only=s08_kings
+       dev=NAME    run mv/src/dev/NAME.js instead of the video (test sheets for the kit)
+       guides=1    overlay bar/beat read-out and safe-area guides
+     Fonts: Lato (SIL OFL 1.1) and Inter (SIL OFL 1.1), files and licences in mv/fonts/. src/core/fontguard.js
+     stops the render if any other font, or a character these fonts do not have, is ever drawn. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "LatoBlk"; src: url("fonts/Lato-Black.ttf"); font-weight: 900; }
+  @font-face { font-family: "LatoBold"; src: url("fonts/Lato-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "LatoReg"; src: url("fonts/Lato-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "LatoLight"; src: url("fonts/Lato-Light.ttf"); font-weight: 300; }
+  @font-face { font-family: "InterVar"; src: url("fonts/Inter.woff2"); font-weight: 100 900; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<script type="importmap">{ "imports": { "three": "/lib/three/three.module.js" } }</script>
+</head>
+<body>
+<script type="module">
+  try {
+    const { installFontGuard, assertFonts } = await import("./src/core/fontguard.js");
+    await assertFonts();
+    installFontGuard();
+    const { start } = await import("./src/main.js");
+    await start();
+    window.__ready = true;
+  } catch (e) {
+    console.error(e);
+    window.__error = String((e && e.stack) || e);
+  }
+</script>
+</body>
+</html>
