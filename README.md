@@ -4,8 +4,40 @@ A starting folder for one test: give an AI coding agent a song passage and measu
 finished motion-graphics music video drawn entirely by code. The agent cannot hear the song or watch video; it works
 from the data and checks its own pictures as still frames.
 
-**Watch the seven videos made with this kit** (Claude Code with Opus 5.5, from Low effort to Max + Ultracode) in
-[`runs/README.md`](runs/README.md): a player for each run, next to its source code.
+## The seven videos made with this kit
+
+Claude Code with Opus 5.5 made one video at each effort level from Low to Max + Ultracode, plus a second Low run that
+was given a director's guide. Their source code and reports are in [`runs/`](runs/README.md). These players are 720p copies, made small enough for GitHub (its limit for
+a video is 10 MB); the full 1080p videos play on devarf.dev (links in [`runs/README.md`](runs/README.md)).
+Song: "Mirror Mirror" by Anno Domini Beats (YouTube Audio Library).
+
+### 1 · Low
+
+https://github.com/user-attachments/assets/7105537c-5b7a-4ce5-af12-8ecadcb75b7f
+
+### 2 · Low, plus a director's guide
+
+https://github.com/user-attachments/assets/f5aa99cf-60a1-47a3-9adf-753608980064
+
+### 3 · Medium
+
+https://github.com/user-attachments/assets/710f6ee0-f0f6-44ed-a566-7ccc78697e6b
+
+### 4 · High
+
+https://github.com/user-attachments/assets/ccfadd77-7b68-493b-b982-506d4652215a
+
+### 5 · xhigh
+
+https://github.com/user-attachments/assets/b98c8268-6edb-488e-8911-9d574fd8e5a7
+
+### 6 · Max
+
+https://github.com/user-attachments/assets/67790e1d-e481-4d80-bc7f-c623a695b7ca
+
+### 7 · Max + Ultracode
+
+https://github.com/user-attachments/assets/0b777632-6ffe-4a4d-87f0-417ccbc88baa
 
 ## Quick start with Claude Code
 
@@ -37,8 +69,8 @@ You need: a YouTube account (for the song), Claude Code, Python, FFmpeg and Chro
   and a Blender runner. Using them is optional.
 - `skills/` — two optional Claude Code skills, **not used unless you copy them in** (see "Skills" below).
 - `runs/` — the source code and reports of the seven "Music Effort Ladder" runs: Claude Code with Opus 5.5 on this
-  kit at Low, Low with a director's guide, Medium, High, xhigh, Max, and Max + Ultracode, with a 720p player for each
-  video (full 1080p on devarf.dev). Lyric words in the code are masked; see `runs/README.md`.
+  kit at Low, Low with a director's guide, Medium, High, xhigh, Max, and Max + Ultracode (their videos are at the top
+  of this page). Lyric words in the code are masked; see `runs/README.md`.
 - `CHECKSUMS.txt` — SHA-256 of every file.
 
 ## Skills (optional)
@@ -97,8 +129,8 @@ What I want: a full music video like a real official music video, with a lot of 
 - **The lyric words and note pitches.** Lyrics are part of the song's copyright, and a dense list of pitches would
   amount to a transcription of it. The kit keeps only their timings and counts. An agent that wants words on screen has none to use, which is part of the test.
 - **The seven runs' full-quality videos.** 1.3 GB together, and six of the seven are over GitHub's 100 MB file limit.
-  `runs/README.md` has a 720p player for each (GitHub's limit for a video is 10 MB); the full 1080p videos play on
-  devarf.dev.
+  The players at the top of this page are 720p copies (GitHub's limit for a video is 10 MB); the full 1080p videos
+  play on devarf.dev.
 
 ## Libraries
 
