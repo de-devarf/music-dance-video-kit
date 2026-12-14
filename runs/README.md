@@ -4,11 +4,45 @@ One song, seven music videos. Each one was made by Claude Code with Opus 5.5, at
 the same request in this kit (see "The request" in the main `README.md`). The agent couldn't hear the song: it worked
 from the measurements in `project/song/`.
 
-This folder holds what each run wrote: its source code, in its own folder layout, and its own `report.md`. The videos
-are not in this repo (1.3 GB together, and six of the seven are over GitHub's 100 MB file limit). Watch them on
-devarf.dev.
+This folder holds what each run wrote: its source code, in its own folder layout, and its own `report.md`.
 
-| Folder | Effort | What it made | Video |
+## Watch the seven videos
+
+These players are 720p copies, made small enough for GitHub (its limit for a video is 10 MB). The full 1080p videos
+are not in this repo (1.3 GB together); they play on devarf.dev, linked in the table below.
+Song: "Mirror Mirror" by Anno Domini Beats (YouTube Audio Library).
+
+### 1 · Low
+
+https://github.com/user-attachments/assets/7105537c-5b7a-4ce5-af12-8ecadcb75b7f
+
+### 2 · Low, plus a director's guide
+
+https://github.com/user-attachments/assets/f5aa99cf-60a1-47a3-9adf-753608980064
+
+### 3 · Medium
+
+https://github.com/user-attachments/assets/710f6ee0-f0f6-44ed-a566-7ccc78697e6b
+
+### 4 · High
+
+https://github.com/user-attachments/assets/ccfadd77-7b68-493b-b982-506d4652215a
+
+### 5 · xhigh
+
+https://github.com/user-attachments/assets/b98c8268-6edb-488e-8911-9d574fd8e5a7
+
+### 6 · Max
+
+https://github.com/user-attachments/assets/67790e1d-e481-4d80-bc7f-c623a695b7ca
+
+### 7 · Max + Ultracode
+
+https://github.com/user-attachments/assets/0b777632-6ffe-4a4d-87f0-417ccbc88baa
+
+## The runs
+
+| Folder | Effort | What it made | Full video |
 |---|---|---|---|
 | `1-low` | Low | 2D. A character and his mirror twin, lyric lines on screen, a dance-number hook | [devarf.dev/v/mv-low](https://devarf.dev/v/mv-low/) |
 | `2-low-guided` | Low, plus a director's guide | 2D, no words on screen. One character, his reflection and his shadow, carried through one story | [devarf.dev/v/mv-low-guided](https://devarf.dev/v/mv-low-guided/) |
@@ -35,7 +69,8 @@ run a run's code again, copy its folder into a kit `project` folder (next to `so
 - **Note pitches are blanked.** `2-low-guided/work/data/song.json` (`bass`) and `7-max+ultracode/mv/src/data.js`
   (`BASS_NOTES`, `MELODY_NOTES`) had the bass and melody as note pitches. The pitch is now `null`; times and loudness
   are kept. No scene used these lists.
-- **The videos are not included** (see the table above for where to watch them).
+- **The full-quality videos are not included.** The players above are 720p copies of about 9 MB each; the full 1080p
+  videos play on devarf.dev (links in the table above).
 - `3-medium/work/page/fonts/` got a copy of the Inter licence, which was only in `3-medium/fonts/`.
 
 Nothing else was changed.
