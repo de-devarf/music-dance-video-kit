@@ -1,6 +1,6 @@
 SHA-256  bytes  path
 95357f00bd857a92156b096c7f502035fc5839683494bcaad510b1ac306dc0f1        1063  LICENSE
-0699a100c91189f0cbdd00d90b77e0ab2a2088b31fe11fb075e5d2e1fd8d50f0        8110  README.md
+eda68179be137fddc368d929f51c202611b87e910825e7c2482971f030118baf        9112  README.md
 08cc262606c5751f1d590dd679759212490ff4d986184fec8cedbec1f84e7913        2751  project/song/README.md
 071aa79cb20dae378eb74236b1ab7093cd0db476d2685d52718fe8ab8bef51ae      781247  project/song/envelopes.json
 d0e4d4e18ca34fb648ab0317dd62a0ee04066ce78792c622d61e2488ed19ab6c        1323  project/song/lyric-lines.md
