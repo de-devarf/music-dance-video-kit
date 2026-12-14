@@ -659,11 +659,11 @@ function h3(t, m, o = {}) { // eyes
     g.fillStyle = "rgba(255,255,255,.9)"; g.fillRect(958, 560, 4, 400); }
   else dancer(SEQ.C, m, 960, fy, 84, { trail: GOLD, t });
   kline(t, [["MIRROR,", T0], ["MIRROR,", T0 + 0.4]], 960, 70, 54, PALE, { al: "center", ls: 14, out: T0 + 3.2 });
-  kline(t, [["DON'T", T0 + 0.8], ["YOU", T0 + 1.14]], 90, 1005, 92, IVORY, { out: T0 + 1.75, stroke: INK, lw: 16 });
+  kline(t, [["XXX'X", T0 + 0.8], ["XXX", T0 + 1.14]], 90, 1005, 92, IVORY, { out: T0 + 1.75, stroke: INK, lw: 16 });
   txt("LIE", 1690, 985, 150, RED, { a: span(t, T0 + 1.18, T0 + 1.22) * (1 - span(t, T0 + 1.6, T0 + 1.75)), sc: 0.8 + 0.2 * back(span(t, T0 + 1.18, T0 + 1.4)), stroke: INK, lw: 18 });
   const e0 = T0 + 1.72;
-  kline(t, [["I", e0], ["CAN", e0 + 0.5], ["SEE", e0 + 0.72]], 90, 1008, 84, IVORY, { stroke: INK, lw: 16, out: o.out });
-  kline(t, [["IT", e0 + 0.94], ["IN", e0 + 1.24], ["MY", e0 + 1.38], ["EYES", e0 + 1.58, o.duo ? GOLD : TEAL]], 1830, 1008, 84, IVORY, { al: "right", stroke: INK, lw: 16, out: o.out });
+  kline(t, [["X", e0], ["XXX", e0 + 0.5], ["XXX", e0 + 0.72]], 90, 1008, 84, IVORY, { stroke: INK, lw: 16, out: o.out });
+  kline(t, [["XX", e0 + 0.94], ["XX", e0 + 1.24], ["XX", e0 + 1.38], ["XXXX", e0 + 1.58, o.duo ? GOLD : TEAL]], 1830, 1008, 84, IVORY, { al: "right", stroke: INK, lw: 16, out: o.out });
 }
 function h4(t, m) { // kaleidoscope (no words: the sung line's first word is not settled)
   fillAll(INK);

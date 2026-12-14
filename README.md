@@ -93,8 +93,8 @@ What I want: a full music video like a real official music video, with a lot of 
   downloads it.
 - **The lyric words and note pitches.** Lyrics are part of the song's copyright, and a dense list of pitches would
   amount to a transcription of it. The kit keeps only their timings and counts. An agent that wants words on screen has none to use, which is part of the test.
-- **The seven runs' videos.** Each is 56–521 MB, over GitHub's file limit. Watch them on devarf.dev (links in
-  `runs/README.md`).
+- **The seven runs' videos.** 1.3 GB together, and six of the seven are over GitHub's 100 MB file limit. Watch them on
+  devarf.dev (links in `runs/README.md`).
 
 ## Libraries
 

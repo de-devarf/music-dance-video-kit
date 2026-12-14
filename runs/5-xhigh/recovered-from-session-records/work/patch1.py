@@ -7,17 +7,6 @@ def rep(s, a, b, count=1):
     if a not in s: raise SystemExit('pattern not found: ' + a[:70])
     return s.replace(a, b, count)
 
-# ---------------- rig: longer flat brim
-s = rd('src/js/rig.js')
-a = s.index("      const band = G(new THREE.TorusGeometry(1, 0.035, 8, 48), cg);")
-b = s.index("      const button = G(")
-s = s[:a] + '''      const band = G(new THREE.TorusGeometry(1, 0.022, 8, 48), cg); band.rotation.x = Math.PI / 2; band.scale.set(0.109, 0.124, 0.2);
-      const brim = new THREE.CylinderGeometry(0.128, 0.128, 0.013, 36, 1, false, -Math.PI * 0.4, Math.PI * 0.8);
-      brim.scale(1, 1, 1.75);
-      const bm = G(brim, cg, [0, 0.006, 0.022]); bm.rotation.x = 0.05;
-''' + s[b:]
-wr('src/js/rig.js', s)
-
 # ---------------- sets
 s = rd('src/js/sets.js')
 a = s.index("    const a = new THREE.Mesh(addRest(new THREE.BoxGeometry(0.03 * height")
@@ -96,7 +85,6 @@ s = s[:a] + '''  const roles = ["STARRING", "DIRECTED BY", "WRITTEN BY", "PRODUC
     y += 212;
   }
 ''' + s[b:]
-s = rep(s, "  const r = rng(77);\n  let y = 150;\n", "")
 s = rep(s, "const mesh = new THREE.Mesh(new THREE.PlaneGeometry(6, 9), mat);\n  tex.repeat.set(1, 9 / 24);",
         "const mesh = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 8.4), mat);\n  tex.repeat.set(1, 8.4 / 16.8);")
 

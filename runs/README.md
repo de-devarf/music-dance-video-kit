@@ -5,7 +5,8 @@ the same request in this kit (see "The request" in the main `README.md`). The ag
 from the measurements in `project/song/`.
 
 This folder holds what each run wrote: its source code, in its own folder layout, and its own `report.md`. The videos
-are not in this repo (each is 56–521 MB, over GitHub's file limit). Watch them on devarf.dev.
+are not in this repo (1.3 GB together, and six of the seven are over GitHub's 100 MB file limit). Watch them on
+devarf.dev.
 
 | Folder | Effort | What it made | Video |
 |---|---|---|---|
@@ -28,8 +29,9 @@ run a run's code again, copy its folder into a kit `project` folder (next to `so
 
 - **Lyric words are masked.** The runs had the song's lyrics; this kit leaves them out (see the main `README.md`).
   Every letter of a lyric word is replaced with `x` (or `X`), keeping length, case and punctuation, so code that lays
-  out or times the words still runs. This covers the word lists in the data files, lyric lines in code, and quotes of
-  four or more words in comments and reports. A few quotes of three words or fewer remain.
+  out or times the words still runs. This covers the word lists in the data files, the lyric words that run 1 puts on
+  screen, lyric lines in code, and any quote of four or more lyric words in a row in comments and reports. Shorter
+  quotes, of three words or fewer, and single words drawn on screen (such as "RISE" and "FALL") are left as they are.
 - **Note pitches are blanked.** `2-low-guided/work/data/song.json` (`bass`) and `7-max+ultracode/mv/src/data.js`
   (`BASS_NOTES`, `MELODY_NOTES`) had the bass and melody as note pitches. The pitch is now `null`; times and loudness
   are kept. No scene used these lists.
