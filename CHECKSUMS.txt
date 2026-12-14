@@ -1,6 +1,6 @@
 SHA-256  bytes  path
 95357f00bd857a92156b096c7f502035fc5839683494bcaad510b1ac306dc0f1        1063  LICENSE
-ab2a99aff05541c18d6ec02144e2f4d7b2a13eb3fc19ff71927da26330562b93        7757  README.md
+301b918bae1026f80e958fff7b16da5df5b5334c525bc476fb6333d759401921        7785  README.md
 08cc262606c5751f1d590dd679759212490ff4d986184fec8cedbec1f84e7913        2751  project/song/README.md
 071aa79cb20dae378eb74236b1ab7093cd0db476d2685d52718fe8ab8bef51ae      781247  project/song/envelopes.json
 d0e4d4e18ca34fb648ab0317dd62a0ee04066ce78792c622d61e2488ed19ab6c        1323  project/song/lyric-lines.md
@@ -109,7 +109,7 @@ dfa405be4d8b26a27974e062a4ecfe0bdbcfb56fc5b706722e2a8a3e73b7d309        8143  ru
 de5704c0218f5b67c268bb005c91af259aa636b2725b6b84ccfac7c2970429ba       18301  runs/4-high/video/sets.js
 b97bda530f322f616b4c1dc0cef413232546356c1103b2024b7e2de5c3c96f8e        2254  runs/4-high/video/show.js
 1adad10f9f06d6b96702678d574317ff16aed509592482356589b10c2885c902        3707  runs/4-high/video/stage.js
-6ed6a02dfa94909361c7389d91975c2857b447d4b30e61035c6273fe5ad9702d        9280  runs/5-xhigh/recovered-from-session-records/work/patch1.py
+95afa2f0c9d91194036a538e859ed49e70740bca901a3e9b084405f4bf92128c        8637  runs/5-xhigh/recovered-from-session-records/work/patch1.py
 340cc883c90678f09cb0d5197805c69284d2bbfe4258f2d72a30e852d95b34f4       11214  runs/5-xhigh/recovered-from-session-records/work/patch2.py
 415dde69d73b57841d32a9ae204d6204c512d9e6b4a57d91f9cac88d88e86688       15852  runs/5-xhigh/recovered-from-session-records/work/patch3.py
 39cdcc4bf00151116eacfce4e9826eaa4c6df80888051f46a867939491767ce2       11721  runs/5-xhigh/recovered-from-session-records/work/patch4.py
@@ -269,7 +269,7 @@ b075122cf5436c8c26aa76daef8f10937c31c66eedcf2d9fe4780df1ae27048d        4543  ru
 59dfbb9ffcf8acb93243663e02639eb8b70baefe6648e77fd702dea615a38e3f        5797  runs/7-max+ultracode/recovered-from-session-records/work/patch_puppet.py
 bb37e9541b1bdae03aff200af144052977e2d9bce61e89c01c103b9b76e0b43e        5782  runs/7-max+ultracode/recovered-from-session-records/work/probe/caps/index.html
 a46472b3eec74bdac4d84aeb324aacd439bbce834d5095fdfdf6663ca775ed75       11301  runs/7-max+ultracode/report.md
-001741000e3e7d6e7c987dbe6cc8bc90b5b2a65708779f2f70cea437f5b0b9fe        5454  runs/README.md
+2ce37b503d026225f9a710c967063487253c4608404ed8cd95769379169086b8        5624  runs/README.md
 a94f5825e4aae7704e414996c5450b87bef2b095c232dd2cb9597a92c8730f75        9156  skills/ultracode-music-dance-video-jack-of-mirrors/SKILL.md
 73e0c7df365af84bb45a98e627b9eeb78c45e8fe2ada7a9318f1f5d6bcbdf083       10269  skills/ultracode-music-dance-video-jack-of-mirrors/references/story-and-scenes.md
 39d346f2809390b674e47011b03beed02b7d1326fc23af16f71a2127e555c284       19824  skills/ultracode-music-dance-video/SKILL.md
