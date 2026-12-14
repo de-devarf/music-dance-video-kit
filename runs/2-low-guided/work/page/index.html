@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { drawFrame } from "./main.js";
+import { POSES, fig, HERO } from "./rig.js";
+const canvas = document.getElementById("c");
+const g = canvas.getContext("2d");
+const q = new URLSearchParams(location.search);
+
+function sheet() {
+  g.fillStyle = "#1a1d38"; g.fillRect(0, 0, 1920, 1080);
+  const names = Object.keys(POSES);
+  names.forEach((n, i) => {
+    const cx = 100 + (i % 10) * 190, gy = 190 + Math.floor(i / 10) * 210;
+    g.strokeStyle = "#444"; g.lineWidth = 1; g.beginPath(); g.moveTo(cx - 80, gy); g.lineTo(cx + 80, gy); g.stroke();
+    fig(g, POSES[n], cx, gy, 160, HERO);
+    g.fillStyle = "#fff"; g.font = "14px monospace"; g.textAlign = "center"; g.fillText(n, cx, gy + 18);
+  });
+}
+window.renderAt = async (t) => {
+  try {
+    if (q.get("sheet")) sheet(); else drawFrame(g, t);
+  } catch (e) { window.__error = String(e && e.stack || e); throw e; }
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  return "ok";
+};
+window.__info = { engine: "canvas2d", width: 1920, height: 1080 };
+window.__ready = true;
+</script>
+</body>
+</html>

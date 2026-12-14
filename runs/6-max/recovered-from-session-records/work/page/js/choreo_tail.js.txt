@@ -1,0 +1,226 @@
+
+// ------------------------------------------------------------------ more poses (acts 1-3)
+// Act 1: in front of the mirror
+def('a1Stand', ST.neutral, both(S.hang), { hpitch: 9, cpitch: 3 });
+def('a1Look', ST.neutral, both(S.hang), { hpitch: -3, cpitch: -1, y: 0.0 });
+def('a1Reach', ST.onL, AR(S.reach), AL(S.hang), { z: 0.05, pitch: 3, cpitch: 4, hpitch: -2 });
+def('a1Away', { rfoot: [-0.16, 0, -0.16], lfoot: [0.12, 0, 0.02], ryaw: -34, lyaw: 6, y: -0.03, z: -0.06, yaw: -24 }, AR(S.lowBack), AL(S.keep),
+  { cyaw: -22, hyaw: -48, hpitch: 16, cpitch: 6 });
+def('a1Tall', ST.mid, both(S.lowBack), { cpitch: -9, csz: 0.03, hpitch: -24 });
+def('a1Point', { rfoot: [-0.11, 0, 0.20], lfoot: [0.20, 0, -0.10], ryaw: -4, lyaw: 30, y: -0.07, z: 0.04, yaw: 14, pitch: 5 },
+  AR({ ...S.point, u: [-0.42, 0.02, 0.91], f: [-0.38, 0.06, 0.92] }), AL(S.lowBack), { cyaw: 10, cpitch: 6, hyaw: -22, hpitch: -2 });
+def('a1NoA', { rfoot: [-0.11, 0, 0.20], lfoot: [0.20, 0, -0.10], ryaw: -4, lyaw: 30, y: -0.05, z: 0.03, yaw: 10 }, AR(S.noNoL), AL(S.lowBack), { cyaw: 6, hyaw: -14, hroll: 5 });
+def('a1NoB', { rfoot: [-0.11, 0, 0.20], lfoot: [0.20, 0, -0.10], ryaw: -4, lyaw: 30, y: -0.05, z: 0.03, yaw: 10 }, AR(S.noNoR), AL(S.lowBack), { cyaw: 6, hyaw: -14, hroll: -5 });
+def('a1Eyes', ST.mid, AR(S.eye), AL(S.hang), { cpitch: 2, hpitch: -2 });
+def('a1Still', ST.mid, both(S.hang), { cpitch: 0, hpitch: -2, y: 0.0 });
+// palm on the glass: the glass is 0.8 m in front of the dancer's origin (world IK target)
+def('a1Palm', { rfoot: [-0.10, 0, 0.30], lfoot: [0.18, 0, -0.06], ryaw: -4, lyaw: 24, y: -0.05, z: 0.20, pitch: 7 }, AR(S.glass), AL(S.hang),
+  { cpitch: 5, hpitch: -6, rik: [-0.17, 1.42, 0.775], rikw: 1 });
+def('a1Palm2', { rfoot: [-0.10, 0, 0.34], lfoot: [0.14, 0, 0.16], ryaw: -4, lyaw: 10, y: -0.06, z: 0.30, pitch: 9 }, AR(S.glass), AL(S.glass),
+  { cpitch: 6, hpitch: -8, rik: [-0.19, 1.44, 0.775], rikw: 1, lik: [0.19, 1.44, 0.775], likw: 1 });
+// Act 2: two-step with the shadow
+def('twoR1', { rfoot: [-0.30, 0, 0.0], lfoot: [0.10, 0, 0.0], ryaw: -16, lyaw: 8, x: -0.18, y: -0.07, roll: 5, lheel: 30 }, AR(S.bent), AL(S.swingB),
+  { croll: 6, cyaw: 10, hroll: -5, look: 0.5 });
+def('twoR2', { rfoot: [-0.30, 0, 0.0], lfoot: [-0.08, 0, 0.02], ryaw: -16, lyaw: 6, x: -0.20, y: -0.10, roll: 0, lheel: 44 }, AR(S.snap), AL(S.snap),
+  { croll: -3, cyaw: -6, hpitch: 5, look: 0.5 });
+def('twoL1', { lfoot: [0.30, 0, 0.0], rfoot: [-0.10, 0, 0.0], lyaw: 16, ryaw: -8, x: 0.18, y: -0.07, roll: -5, rheel: 30 }, AL(S.bent), AR(S.swingB),
+  { croll: -6, cyaw: -10, hroll: 5, look: 0.5 });
+def('twoL2', { lfoot: [0.30, 0, 0.0], rfoot: [0.08, 0, 0.02], lyaw: 16, ryaw: -6, x: 0.20, y: -0.10, roll: 0, rheel: 44 }, AL(S.snap), AR(S.snap),
+  { croll: 3, cyaw: 6, hpitch: 5, look: 0.5 });
+def('glance', { rfoot: [-0.30, 0, 0.0], lfoot: [0.10, 0, 0.0], ryaw: -16, lyaw: 8, x: -0.16, y: -0.06, roll: 4, lheel: 30 }, AR(S.bent), AL(S.thumbBack),
+  { cyaw: 28, hyaw: 46, hpitch: -4 });
+def('count0', ST.mid, AL(S.count), AR(S.low), { cyaw: -6, hyaw: -8, hpitch: 10 });
+def('count1', ST.mid, AL(S.count), AR(S.tap), { cyaw: -6, hyaw: -8, hpitch: 12, y: -0.06 });
+def('count2', ST.mid, AL(S.count), AR({ ...S.tap, u: [-0.30, -0.72, 0.62], f: [0.5, 0.42, 0.76] }), { cyaw: -6, hyaw: -8, hpitch: 10, y: -0.03 });
+def('talkA', ST.onL, AR(S.talkA), AL(S.low), { cyaw: -8, hpitch: -4, look: 0.7 });
+def('talkB', ST.onR, AR(S.talkB), AL(S.lowOpen), { cyaw: 10, cpitch: 4, hpitch: -4, look: 0.7 });
+def('heartBow', ST.neutral, AR(S.chest), AL(S.hang), { hpitch: 22, cpitch: 8, y: -0.03 });
+def('warn', ST.onL, AR(S.warn), AL(S.hip), { cyaw: -10, hyaw: 4, hpitch: -4, look: 0.6 });
+def('offer', { rfoot: [-0.12, 0, 0.18], lfoot: [0.18, 0, -0.08], ryaw: -6, lyaw: 24, y: -0.08, z: 0.04, pitch: 5 }, AR(S.offer), AL(S.lowBack),
+  { cpitch: 6, hpitch: 8, hyaw: -8 });
+def('keep', ST.mid, AR(S.keep), AL(S.lowBack), { cpitch: -8, csz: 0.03, hpitch: -10, look: 0.6 });
+def('ears', ST.wide, both(S.ears), { y: -0.14, cpitch: 8, hpitch: 12 });
+def('hush', ST.neutral, both(S.hang), { hpitch: 20, cpitch: 7, y: -0.02, groove: 0 });
+def('rise0', ST.neutral, both(S.hang), { hpitch: 4, cpitch: 0, groove: 0 });
+// the shadow's own act
+def('shBoast', ST.wide, both(S.lowOpen), { y: -0.08, cpitch: -8, hpitch: -12 });
+def('shFlex', ST.wide, both(S.flex), { y: -0.12, cpitch: -4 });
+def('shWave', ST.onL, AR(S.wave), AL(S.hip), { cyaw: -6, croll: -6 });
+def('shWave2', ST.onL, AR({ ...S.wave, u: [-0.50, 0.84, 0.1], f: [-0.75, 0.62, 0.08] }), AL(S.hip), { cyaw: -6, croll: -3 });
+def('shBask', ST.wide, both(S.vup), { y: -0.04, cpitch: -12, hpitch: -26 });
+def('shFlourish', { rfoot: [-0.34, 0, 0], lfoot: [0.20, 0, -0.1], ryaw: -30, lyaw: 20, y: -0.34, x: -0.10, roll: 6, pitch: 16, lheel: 40 }, AR(S.flourish), AL(S.chest),
+  { cpitch: 16, croll: 10, hpitch: 20 });
+// Act 3: the performance inside the game
+def('rapA', ST.wide, AR(S.guard), AL(S.low), { cyaw: 10, cpitch: 6, hpitch: -4, look: 0.9, x: -0.05 });
+def('rapB', ST.wide, AL(S.guard), AR(S.low), { cyaw: -10, cpitch: 6, hpitch: -4, look: 0.9, x: 0.05 });
+def('kingsBack', ST.wide, AR(S.thumbBack), AL(S.hip), { cyaw: 18, yaw: 8, hyaw: -20, hpitch: -6, look: 0.8 });
+def('chop', ST.wide, AR(S.chopLo), AL(S.hip), { cyaw: -8, cpitch: 10, y: -0.16, hpitch: -4, look: 0.9 });
+def('punch', { rfoot: [-0.14, 0, 0.26], lfoot: [0.26, 0, -0.14], ryaw: -6, lyaw: 34, y: -0.12, z: 0.06, yaw: -16, pitch: 6 }, AR(S.fist), AL(S.guard),
+  { cyaw: -22, cpitch: 6, hyaw: 30, look: 0.9 });
+def('openBoth', ST.wide, both(S.openOut), { cpitch: -4, hpitch: -6, look: 0.9, rshr: 0.03, lshr: 0.03 });
+def('crown', ST.mid, both(S.crown), { cpitch: -4, hpitch: -6, look: 0.8 });
+def('crownOff', ST.mid, both(S.crownOff), { cpitch: 4, hpitch: 6, look: 0.4 });
+def('toss', ST.toes, both(S.vup), { cpitch: -10, hpitch: -26, y: 0.07 });
+def('offerDeal', { rfoot: [-0.12, 0, 0.20], lfoot: [0.20, 0, -0.10], ryaw: -6, lyaw: 28, y: -0.10, z: 0.05, pitch: 5 }, AR(S.offer), AL(S.hip), { cpitch: 6, hpitch: -4, look: 0.9 });
+def('deal', { rfoot: [-0.12, 0, 0.24], lfoot: [0.20, 0, -0.12], ryaw: -6, lyaw: 28, y: -0.08, z: 0.08, pitch: 6 }, AR(S.deal), AL(S.lowBack), { cpitch: 8, hpitch: -6, look: 0.9 });
+def('shrug', ST.mid, both(S.shrug), { hroll: 8, hpitch: -2, look: 0.8 });
+def('kneel', { rfoot: [-0.13, 0, -0.42], lfoot: [0.15, 0, 0.16], ryaw: -6, lyaw: 8, rheel: 66, y: -0.50, z: -0.04, pitch: 6, rknee: 0, lknee: 4 }, both(S.pray),
+  { cpitch: 10, hpitch: 26, groove: 0.3 });
+def('one', ST.neutral, AR(S.pointUp), AL(S.low), { hpitch: 14, cpitch: 4, y: 0.0 });
+def('balance', { rfoot: [-0.10, 0, 0.03], lfoot: [0.10, 0, -0.03], ryaw: -6, lyaw: 6, y: -0.06, roll: 5 }, both(S.side), { croll: -9, hpitch: 16 });
+def('balance2', { rfoot: [-0.10, 0, 0.03], lfoot: [0.10, 0, -0.03], ryaw: -6, lyaw: 6, y: -0.06, roll: -5 }, both(S.side), { croll: 9, hpitch: 16 });
+def('flinch', { rfoot: [-0.16, 0, 0.0], lfoot: [0.16, 0, 0.0], ryaw: -14, lyaw: 14, y: -0.30, pitch: 14 }, both(S.over), { cpitch: 16, hpitch: 18 });
+def('gripBars', { rfoot: [-0.16, 0, 0.30], lfoot: [0.16, 0, 0.20], ryaw: -8, lyaw: 8, y: -0.06, z: 0.36, pitch: 8 }, both(S.grip), { cpitch: 6, hpitch: -8, look: 1 });
+def('gripPull', { rfoot: [-0.16, 0, 0.30], lfoot: [0.16, 0, 0.20], ryaw: -8, lyaw: 8, y: -0.16, z: 0.24, pitch: 2 }, both(S.grip), { cpitch: -6, hpitch: -4, look: 1 });
+def('frame', ST.mid, AR(S.frameHi), AL(S.frameLo), { cpitch: 4, hpitch: -2, look: 1 });
+def('rollA', ST.wide, AR(S.rollA), AL(S.rollB), { y: -0.12, cpitch: 8, look: 0.9 });
+def('rollB', ST.wide, AR(S.rollB), AL(S.rollA), { y: -0.16, cpitch: 10, look: 0.9 });
+def('pushOut', ST.wide, both(S.pushSide), { y: -0.14, cpitch: 2, hpitch: -4, look: 0.9 });
+def('lungeR', { rfoot: [-0.80, 0, 0.0], lfoot: [-0.10, 0, 0.0], ryaw: -30, lyaw: 4, x: -0.62, y: -0.22, roll: 8, lheel: 26 }, AR(S.pushSide), AL(S.low),
+  { croll: 10, cyaw: 10, hroll: -8, look: 0.8 });
+def('lungeL', { lfoot: [0.80, 0, 0.0], rfoot: [0.10, 0, 0.0], lyaw: 30, ryaw: -4, x: 0.62, y: -0.22, roll: -8, rheel: 26 }, AL(S.pushSide), AR(S.low),
+  { croll: -10, cyaw: -10, hroll: 8, look: 0.8 });
+def('duck', { rfoot: [-0.30, 0, 0.02], lfoot: [0.30, 0, 0.02], ryaw: -30, lyaw: 30, y: -0.56, pitch: 22, rknee: 18, lknee: 18, rheel: 10, lheel: 10 }, both(S.over),
+  { cpitch: 22, hpitch: 10, look: 0.5 });
+def('shove', ST.power, both(S.vup), { y: -0.10, cpitch: -6, hpitch: -10, look: 0.9 });
+def('talkOut', ST.onR, AR(S.talkB), AL(S.hip), { cyaw: 12, cpitch: 4, look: 0.9 });
+def('xBlock', ST.wide, both(S.xBlock), { y: -0.16, cpitch: 10, hpitch: 8, look: 0.8 });
+def('heartHold', ST.mid, both(S.heart), { cpitch: 6, hpitch: 10 });
+def('fling', ST.wide, both(S.lowOpen), { y: -0.10, cpitch: -8, hpitch: -8, look: 0.9 });
+def('scarA', ST.mid, AR(S.scarA), AL(S.lowBack), { cpitch: -4, hpitch: 22, hyaw: 14 });
+def('scarB', ST.mid, AR(S.scarB), AL(S.lowBack), { cpitch: -4, hpitch: 24, hyaw: -8 });
+def('behold', ST.wide, both(S.lowOpen), { y: -0.06, cpitch: -10, csz: 0.03, hpitch: 20 });
+def('temple', ST.onL, AR(S.temple), AL(S.hip), { cyaw: -8, hroll: 8, hpitch: -4, look: 0.9 });
+def('pin', ST.wide, AR(S.pinDown), AL(S.hip), { y: -0.14, cpitch: 10, hpitch: 4, look: 0.9 });
+def('lived', ST.mid, AR(S.keep), AL(S.lowBack), { cpitch: -8, csz: 0.035, hpitch: -8, look: 1 });
+// bridge: strikes on the glass. z is set by the walk.
+def('cock', { rfoot: [-0.16, 0, -0.18], lfoot: [0.14, 0, 0.14], ryaw: -34, lyaw: 0, y: -0.12, yaw: -34, pitch: 4 }, AR(S.cock), AL(S.guard), { cyaw: -26, hyaw: 54, look: 1 });
+def('strike', { rfoot: [-0.14, 0, -0.14], lfoot: [0.14, 0, 0.20], ryaw: -20, lyaw: 0, y: -0.14, yaw: 14, pitch: 10, rheel: 40 }, AR(S.fist), AL(S.lowBack), { cyaw: 24, cpitch: 6, hyaw: -34, look: 1 });
+
+// ------------------------------------------------------------------ tracks
+export const tracks = {};
+const T = (bar, count = 1) => bar * BAR + (count - 1) * COUNT;
+
+// Feet positions of a pose shifted along z (used for the walk toward the glass).
+function shiftZ(name, dz, extra = {}) {
+  const p = POSES[name];
+  return { ...p, z: p.z + dz, rfoot: [p.rfoot[0], p.rfoot[1], p.rfoot[2] + dz], lfoot: [p.lfoot[0], p.lfoot[1], p.lfoot[2] + dz], ...extra };
+}
+function walkPose(z, lead, stride = 0.34) {
+  // lead: 'r' or 'l' foot in front
+  const r = lead === 'r';
+  return completePose({
+    z, y: -0.05, pitch: 3, cpitch: 2, cyaw: r ? 12 : -12, yaw: r ? -6 : 6, look: 1, hpitch: -4,
+    rfoot: [-0.10, 0, z + (r ? stride : -stride)], lfoot: [0.10, 0, z + (r ? -stride : stride)], ryaw: -6, lyaw: 6,
+    rheel: r ? 0 : 42, lheel: r ? 42 : 0,
+    ...A('r', r ? S.swingB : S.swingF), ...A('l', r ? S.swingF : S.swingB),
+  });
+}
+
+export const WALK_Z = 2.36; // where the hero stands to strike the glass (camera-relative, see show.js)
+
+export function buildTracks() {
+  // ============ hero
+  const h = new Track();
+  // ---- Act 1 (he faces the mirror)
+  h.key(0.0, 'a1Stand');
+  h.key(0.55, 'a1Look', { d: 0.5, e: 'smooth' });
+  h.key(1.25, 'a1Reach', { d: 0.6, e: 'smooth' });           // "on the wall"
+  h.key(2.85, 'a1Look', { d: 0.7, e: 'smooth' });
+  h.key(4.25, 'a1Away', { d: 0.8, e: 'smooth' });            // "xxxxxxx xxxx xx xxxxx"
+  h.key(5.75, 'a1Tall', { d: 0.9, e: 'smooth' });            // "xxxxxxxx xxx xxxx xxxx"
+  h.key(6.4, 'a1Tall', { d: 0.1 });
+  h.key(7.36, 'a1Point', { d: 0.26 });                       // "don't"
+  h.key(7.74, 'a1NoA', { d: 0.2, e: 'smooth' });             // "you lie"
+  h.key(7.94, 'a1NoB', { d: 0.18, e: 'smooth' });
+  h.key(8.14, 'a1NoA', { d: 0.18, e: 'smooth' });
+  h.key(9.05, 'a1Eyes', { d: 0.5, e: 'smooth' });            // "X xxx xxx xx xx xx xxxx"
+  h.key(10.35, 'a1Still', { d: 0.5, e: 'smooth' });
+  h.key(11.2, 'a1Palm', { d: 0.5, e: 'hit', ov: 0 });        // kick: palm meets the surface
+  h.key(12.0, 'a1Palm2', { d: 0.34, e: 'hit', ov: 0 });      // kick: both palms
+  // ---- Act 2 (inside the gold room): two-step, then the lyric gestures
+  h.bar(4, [[1, 'twoR1', { d: 0.3, e: 'smooth' }], [1.9, 'glance', { d: 0.26, e: 'smooth' }], [3, 'twoR2', { d: 0.24 }], [5, 'twoL1', { d: 0.3, e: 'smooth' }], [7, 'twoL2', { d: 0.24 }]]);
+  h.bar(5, [[1, 'count0', { d: 0.3, e: 'smooth' }], [2, 'count1', { d: 0.14 }], [2.5, 'count2', { d: 0.12, e: 'smooth' }], [3, 'count1', { d: 0.14 }], [3.5, 'count2', { d: 0.12, e: 'smooth' }],
+    [4, 'count1', { d: 0.14 }], [5, 'talkA', { d: 0.3, e: 'smooth' }], [6.2, 'talkB', { d: 0.34, e: 'smooth' }], [8, 'twoL2', { d: 0.3, e: 'smooth' }]]);
+  h.bar(6, [[1.2, 'heartBow', { d: 0.4, e: 'smooth' }], [2.5, 'warn', { d: 0.24 }], [4, 'offer', { d: 0.3, e: 'smooth' }], [6, 'keep', { d: 0.24 }]]);
+  h.bar(7, [[1.5, 'ears', { d: 0.3 }], [4.6, 'hush', { d: 0.9, e: 'smooth' }], [7.6, 'rise0', { d: 1.0, e: 'smooth' }]]);
+  // ---- Act 3
+  h.bar(8, [[1, 'plant', { d: 0.14 }], [2, 'kingsBack', { d: 0.2 }], [3, 'chop', { d: 0.18 }], [4.5, 'punch', { d: 0.16 }], [6, 'rapB', { d: 0.22 }], [7, 'openBoth', { d: 0.2 }], [8, 'rapA', { d: 0.22 }]]);
+  h.bar(9, [[1, 'crown', { d: 0.24 }], [2.2, 'crownOff', { d: 0.24, e: 'smooth' }], [3, 'toss', { d: 0.18 }], [4.5, 'offerDeal', { d: 0.2 }], [6, 'deal', { d: 0.2 }], [7, 'rapB', { d: 0.22 }], [8, 'rapA', { d: 0.22 }]]);
+  h.bar(10, [[1, 'shrug', { d: 0.26 }], [3, 'ready', { d: 0.3, e: 'smooth' }], [4.4, 'kneel', { d: 0.5, e: 'smooth' }]]);
+  h.bar(11, [[1, 'one', { d: 0.3 }], [3, 'balance', { d: 0.24 }], [4, 'balance2', { d: 0.3, e: 'smooth' }], [4.5, 'flinch', { d: 0.14 }], [6, 'gripBars', { d: 0.26 }],
+    [7, 'gripPull', { d: 0.16 }], [7.5, 'gripBars', { d: 0.14 }], [8, 'gripPull', { d: 0.14 }], [8.5, 'gripBars', { d: 0.14 }]]);
+  h.bar(12, [[1, 'stand', { d: 0.3 }], [4.5, 'frame', { d: 0.5, e: 'smooth' }], [5.5, 'rollA', { d: 0.22, e: 'smooth' }], [6, 'rollB', { d: 0.16, e: 'lin' }], [6.5, 'rollA', { d: 0.16, e: 'lin' }],
+    [7, 'rollB', { d: 0.16, e: 'lin' }], [7.5, 'rollA', { d: 0.16, e: 'lin' }], [8, 'rollB', { d: 0.16, e: 'lin' }]]);
+  h.bar(13, [[1, 'pushOut', { d: 0.2 }], [3, 'lungeR', { d: 0.26 }], [4.5, 'lungeL', { d: 0.3 }], [6, 'duck', { d: 0.2 }], [8, 'shove', { d: 0.22 }]]);
+  h.bar(14, [[1, 'talkOut', { d: 0.26 }], [2.5, 'xBlock', { d: 0.2 }], [4.5, 'heartHold', { d: 0.24 }], [6, 'fling', { d: 0.2 }], [7.2, 'scarA', { d: 0.3, e: 'smooth' }]]);
+  h.bar(15, [[1.4, 'scarB', { d: 0.7, e: 'smooth' }], [3, 'behold', { d: 0.3 }], [4.5, 'temple', { d: 0.24 }], [6, 'shrug', { d: 0.26 }], [8, 'pin', { d: 0.3 }]]);
+  // ---- bridge: fist to chest, walk to the glass, strike on the two kicks, pivot between them
+  h.key(T(16, 1.6), 'lived', { d: 0.3, e: 'smooth' });
+  const w0 = T(16, 2.2), steps = 4, sd = 0.27;
+  for (let k = 0; k < steps; k++) h.key(w0 + (k + 1) * sd, walkPose(WALK_Z * (k + 1) / steps - (k === steps - 1 ? 0.1 : 0), k % 2 ? 'l' : 'r'), { d: sd, e: 'lin', arc: 1.2 });
+  h.key(T(16, 5) - 0.16, shiftZ('cock', WALK_Z), { d: 0.2, e: 'smooth' });
+  h.key(T(16, 5), shiftZ('strike', WALK_Z), { d: 0.12, ov: 0 });                       // kick 52.8
+  h.key(T(16, 6), shiftZ('cock', WALK_Z, { yaw: -34 }), { d: 0.26, e: 'smooth' });
+  h.key(T(16, 6.55), shiftZ('cock', WALK_Z, { yaw: -214, fr: 1, y: 0.0 }), { d: 0.2, e: 'lin', arc: 0 });   // the pivot
+  h.key(T(16, 7) - 0.11, shiftZ('cock', WALK_Z, { yaw: -394, fr: 1 }), { d: 0.14, e: 'lin', arc: 0 });
+  h.key(T(16, 7), shiftZ('strike', WALK_Z, { yaw: -346 }), { d: 0.11, ov: 0 });        // kick 53.6
+  h.key(T(16, 8.3), shiftZ('cock', WALK_Z, { yaw: -394 }), { d: 0.3, e: 'smooth' });
+  h.key(T(17, 1) - 0.02, shiftZ('strike', WALK_Z, { yaw: -346 }), { d: 0.12, ov: 0 }); // kick 54.4 -> burst (then the cut)
+  // ---- hooks
+  const h2 = new Track();
+  h2.key(54.3, 'ready');
+  hookBars(h2, 17, false);
+  hookBars(h2, 21, true, true);
+  h2.done(); unwindSpins(h2);
+  h.done();
+  tracks.hero = h; tracks.hook = h2;
+
+  // ============ the twin in the mirror (act 1): it stands prouder and never looks away
+  const tw = new Track();
+  tw.key(0.0, 'a1Tall');
+  tw.key(1.15, { ...POSES.a1Reach, cpitch: -4, hpitch: -8 }, { d: 0.6, e: 'smooth' });
+  tw.key(2.9, 'a1Tall', { d: 0.7, e: 'smooth' });
+  tw.key(5.6, { ...POSES.a1Tall, cpitch: -12, hpitch: 10 }, { d: 1.2, e: 'smooth' });   // the giant looks down at him
+  tw.key(10.3, 'a1Tall', { d: 0.5, e: 'smooth' });
+  tw.key(11.05, 'a1Palm', { d: 0.5, e: 'smooth' });       // the reflection moves first
+  tw.key(11.9, 'a1Palm2', { d: 0.34, e: 'smooth' });
+  tw.done(); tracks.twin = tw;
+
+  // ============ the shadow (act 2): starts as his shadow, then performs for the applause
+  const sh = new Track();
+  sh.key(12.0, 'a1Stand');
+  sh.bar(4, [[1, 'twoR1', { d: 0.3, e: 'smooth' }], [3, 'twoR2', { d: 0.24 }], [5, 'twoL1', { d: 0.3, e: 'smooth' }], [7, 'twoL2', { d: 0.24 }]]);
+  sh.bar(5, [[1, 'shBoast', { d: 0.34, e: 'smooth' }], [3, 'shFlex', { d: 0.24 }], [5, 'shWave', { d: 0.3 }], [6, 'shWave2', { d: 0.2, e: 'smooth' }], [7, 'shWave', { d: 0.2, e: 'smooth' }], [8, 'shWave2', { d: 0.2, e: 'smooth' }]]);
+  sh.bar(6, [[1, 'shBoast', { d: 0.3, e: 'smooth' }], [3, 'shFlex', { d: 0.24 }], [5, 'shBask', { d: 0.3 }], [6, 'shFlourish', { d: 0.26 }], [7.5, 'shBask', { d: 0.3 }]]);
+  sh.bar(7, [[1, 'shFlourish', { d: 0.3 }], [2.5, 'shBask', { d: 0.3 }], [4.6, 'hush', { d: 0.8, e: 'smooth' }]]);
+  sh.done(); tracks.shadow = sh;
+}
+
+const HOOK_T0 = 54.4;
+export function heroBase(t) { return t >= HOOK_T0 ? tracks.hook.at(t) : tracks.hero.at(t); }
+
+// groove amount by section
+export function grooveAmt(t) {
+  if (t < 12.8) return 0;
+  if (t < 23.8) return 0.5;
+  if (t < 25.6) return 0;
+  if (t < 51.0) return 1.0;
+  if (t < 54.4) return 0.25;
+  return 1.1;
+}
+export function heroPose(t) {
+  let p = heroBase(t);
+  const g = grooveAmt(t);
+  if (g > 0) p = applyGroove(p, t, g);
+  if (t < 12.8 || (t >= 23.8 && t < 25.6)) p = applyIdle(p, t, 1);
+  return p;
+}
+export function twinPose(t) { return applyIdle(tracks.twin.at(t), t + 0.4, 0.7, 5); }
+export function shadowPose(t) { return applyGroove(tracks.shadow.at(t), t, 0.5, 3); }
+// crew: the hook routine, optionally mirrored and delayed
+export function crewPose(t, delay, flip, seed) {
+  let p = tracks.hook.at(t - delay);
+  if (flip) p = flipPose(p);
+  return applyGroove(p, t - delay, 1.1, seed);
+}

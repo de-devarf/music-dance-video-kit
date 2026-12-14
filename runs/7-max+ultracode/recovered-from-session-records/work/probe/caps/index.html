@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "NotoSerifBlk"; src: url("fonts/NotoSerif-Black.ttf"); }
+@font-face { font-family: "LatoBlk"; src: url("fonts/Lato-Black.ttf"); }
+@font-face { font-family: "InterVar"; src: url("fonts/Inter.woff2"); font-weight: 100 900; }
+html, body { margin: 0; background: #000; overflow: hidden; } canvas { display: block; position:absolute; left:0; top:0; }
+</style>
+<script type="importmap">{ "imports": { "three": "/lib/three/three.module.js" } }</script>
+</head><body>
+<script type="module">
+import * as THREE from "three";
+const W = innerWidth, H = innerHeight;
+const info = {};
+try {
+  await Promise.all([document.fonts.load('900 40px "NotoSerifBlk"'), document.fonts.load('900 40px "LatoBlk"'), document.fonts.load('900 40px "InterVar"'), document.fonts.load('300 40px "InterVar"')]);
+  info.fonts = [...document.fonts].map(f => f.family + ':' + f.status);
+  const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1); renderer.setSize(W, H);
+  document.body.appendChild(renderer.domElement);
+  const gl = renderer.getContext();
+  info.webgl2 = gl instanceof WebGL2RenderingContext;
+  info.maxSamples = gl.getParameter(gl.MAX_SAMPLES);
+  info.maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+  info.floatRT = !!gl.getExtension('EXT_color_buffer_float');
+  info.halfFloatRT = !!gl.getExtension('EXT_color_buffer_half_float');
+  info.floatLinear = !!gl.getExtension('OES_texture_float_linear');
+  info.aniso = renderer.capabilities.getMaxAnisotropy();
+
+  // scene: 200 textured cards with a canvas texture that is redrawn every subframe
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#0b0b10');
+  const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 200);
+  const cv = document.createElement('canvas'); cv.width = 716; cv.height = 1024; const g = cv.getContext('2d');
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide });
+  const geo = new THREE.PlaneGeometry(1, 1.43);
+  const cards = [];
+  for (let i = 0; i < 200; i++) { const m = new THREE.Mesh(geo, mat); scene.add(m); cards.push(m); }
+  const sceneRT = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
+  const accRT = new THREE.WebGLRenderTarget(W, H, { type: THREE.FloatType, depthBuffer: false });
+  const quadGeo = new THREE.PlaneGeometry(2, 2);
+  const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const addMat = new THREE.ShaderMaterial({ uniforms: { t: { value: null }, w: { value: 1 } }, depthTest: false, depthWrite: false, transparent: true,
+    blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+    vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.,1.); }',
+    fragmentShader: 'uniform sampler2D t; uniform float w; varying vec2 v; void main(){ gl_FragColor=vec4(texture2D(t,v).rgb*w,1.); }' });
+  const outMat = new THREE.ShaderMaterial({ uniforms: { t: { value: accRT.texture } }, depthTest: false, depthWrite: false,
+    vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=vec4(position.xy,0.,1.); }',
+    fragmentShader: 'uniform sampler2D t; varying vec2 v; void main(){ vec3 c=texture2D(t,v).rgb; gl_FragColor=vec4(pow(c,vec3(1./2.2)),1.); }' });
+  const quad = new THREE.Mesh(quadGeo, addMat); const qs = new THREE.Scene(); qs.add(quad);
+  function drawTex(t) {
+    g.fillStyle = '#f1e6cf'; g.fillRect(0, 0, 716, 1024);
+    g.fillStyle = '#c2332b'; g.font = '900 220px "NotoSerifBlk"'; g.textAlign = 'center'; g.fillText('J', 358, 300);
+    g.fillStyle = '#0b0b10'; g.font = '900 120px "LatoBlk"'; g.fillText('RISE', 358, 520);
+    g.font = '300 120px "InterVar"'; g.fillText('FALL', 358, 700);
+    g.font = '900 120px "InterVar"'; g.fillText('FALL', 358, 860);
+    g.fillStyle = '#d6a94a'; g.beginPath(); g.arc(358 + Math.sin(t * 3) * 200, 940, 40, 0, 6.3); g.fill();
+    tex.needsUpdate = true;
+  }
+  function renderScene(t) {
+    drawTex(t);
+    for (let i = 0; i < cards.length; i++) { const a = i * 0.7 + t * 2; const r = 2 + (i % 10) * 0.7;
+      cards[i].position.set(Math.cos(a) * r, Math.sin(i * 1.3 + t * 3) * 2, Math.sin(a) * r - 6); cards[i].rotation.set(t * 3 + i, t * 2 + i * 0.3, 0); }
+    cam.position.set(0, 0, 8); cam.lookAt(0, 0, -4);
+    renderer.setRenderTarget(sceneRT); renderer.render(scene, cam);
+  }
+  const N = +(new URLSearchParams(location.search).get('n') || 8);
+  let last = 0;
+  window.renderAt = async (t) => {
+    const t0 = performance.now();
+    renderer.setRenderTarget(accRT); renderer.setClearColor(0x000000, 1); renderer.clear();
+    renderer.autoClear = true;
+    for (let k = 0; k < N; k++) {
+      renderScene(t + (k / N - 0.5) / 60);
+      quad.material = addMat; addMat.uniforms.t.value = sceneRT.texture; addMat.uniforms.w.value = 1 / N;
+      renderer.setRenderTarget(accRT); renderer.autoClear = false; renderer.render(qs, ortho); renderer.autoClear = true;
+    }
+    quad.material = outMat; renderer.setRenderTarget(null); renderer.render(qs, ortho);
+    gl.finish();
+    last = performance.now() - t0; window.__info.lastMs = last;
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    return "ok";
+  };
+  window.__info = info;
+  await window.renderAt(1.0); info.firstFrameMs = last;
+  const t1 = performance.now(); for (let i = 0; i < 10; i++) { await window.renderAt(1 + i / 30); } info.avgFrameMsInclRaf = (performance.now() - t1) / 10; info.renderOnlyMs = last;
+  window.__ready = true;
+} catch (e) { window.__error = String(e && e.stack || e); }
+</script></body></html>
